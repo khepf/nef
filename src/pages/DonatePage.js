@@ -18,11 +18,11 @@ class Donate extends Component {
             <div className="Split-text">
               <h1>Donate</h1>
               <p className="lead">
-                Feel free to reach out to us via email or phone. We will accept
-                donations to the silent auction year round and your monetary
-                donations via PayPal are always appreciated. For more
-                information about silent auction donations used at our benefit,
-                please go to the <Link to="/benefit">Benefit page</Link>.
+                Feel free to reach out to us via phone. We will accept donations
+                to the silent auction year round and your monetary donations via
+                PayPal are always appreciated. For more information about silent
+                auction donations used at our benefit, please go to the{' '}
+                <Link to="/benefit">Benefit page</Link>.
               </p>
               <p className="lead">
                 All Donations will receive acknowledgement at our benefit dinner

@@ -17,9 +17,9 @@ class Contact extends Component {
             <div className="Split-text">
               <h1>Contact Us</h1>
               <p className="lead">
-                Feel free to reach out to us via email or phone. We will accept
-                donations to the silent auction year round and your monetary
-                donations via PayPal are always appreciated.
+                Feel free to reach out to us via phone. We will accept donations
+                to the silent auction year round and your monetary donations via
+                PayPal are always appreciated.
               </p>
 
               <h2 className="ContactHeading">Foundation Information</h2>
