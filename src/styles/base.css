@@ -1,0 +1,167 @@
+/*
+ * Base element styles built on tokens.css.
+ * Loaded after Bootstrap so these win over Bootstrap's defaults.
+ */
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--nef-font-body);
+  font-size: var(--nef-text-base);
+  line-height: var(--nef-leading-body);
+  color: var(--nef-ink);
+  background-color: var(--nef-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--nef-font-heading);
+  color: var(--nef-navy);
+  line-height: var(--nef-leading-tight);
+  font-weight: 700;
+  margin-bottom: var(--nef-space-4);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--nef-text-h1);
+}
+h2 {
+  font-size: var(--nef-text-h2);
+}
+h3 {
+  font-size: var(--nef-text-h3);
+}
+h4 {
+  font-size: var(--nef-text-h4);
+  font-weight: 600;
+}
+h5,
+h6 {
+  font-size: var(--nef-text-lg);
+  font-weight: 600;
+}
+
+/* Body copy. The site uses Bootstrap's .lead for ordinary paragraphs. */
+p,
+.lead {
+  font-size: var(--nef-text-lg);
+  font-weight: 400;
+  line-height: var(--nef-leading-body);
+  text-wrap: pretty;
+}
+p {
+  margin-bottom: var(--nef-space-4);
+}
+b,
+strong {
+  font-weight: 700;
+}
+
+/* Links */
+a {
+  color: var(--nef-navy-600);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover,
+a:focus {
+  color: var(--nef-red);
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--nef-focus-ring);
+  border-radius: var(--nef-radius-sm);
+}
+
+/* Media */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--nef-radius-md);
+}
+
+/* Form fields (PayPal ticket forms) */
+input[type='text'],
+select {
+  font: inherit;
+  font-size: var(--nef-text-sm);
+  color: var(--nef-ink);
+  background-color: var(--nef-surface);
+  border: 1px solid var(--nef-border);
+  border-radius: var(--nef-radius-sm);
+  padding: var(--nef-space-2) var(--nef-space-3);
+  min-height: 2.5rem;
+  max-width: 100%;
+}
+input[type='text']:focus,
+select:focus {
+  border-color: var(--nef-navy-600);
+  box-shadow: var(--nef-focus-ring);
+  outline: none;
+}
+
+/* Buttons: brand colors for Bootstrap's button classes */
+.btn {
+  font-family: var(--nef-font-body);
+  font-weight: 600;
+  border-radius: var(--nef-radius-pill);
+  padding: var(--nef-space-2) var(--nef-space-5);
+}
+.btn-primary {
+  background-color: var(--nef-red);
+  border-color: var(--nef-red);
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active {
+  background-color: var(--nef-red-700);
+  border-color: var(--nef-red-700);
+}
+.btn-secondary {
+  background-color: var(--nef-navy);
+  border-color: var(--nef-navy);
+}
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:not(:disabled):not(.disabled):active {
+  background-color: var(--nef-navy-800);
+  border-color: var(--nef-navy-800);
+}
+
+/* Navbar: brand type and accessible link contrast */
+.navbar {
+  background-color: var(--nef-surface) !important;
+  border-bottom: 1px solid var(--nef-border);
+  border-radius: 0;
+}
+.navbar-light .navbar-brand {
+  font-family: var(--nef-font-heading);
+  font-weight: 700;
+  color: var(--nef-navy);
+  text-decoration: none;
+}
+.navbar-light .navbar-nav .nav-link {
+  font-weight: 600;
+  color: var(--nef-ink-muted);
+  text-decoration: none;
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus {
+  color: var(--nef-navy);
+}
+
+/* Footer */
+footer .FooterP {
+  font-size: var(--nef-text-sm);
+  color: var(--nef-ink-muted);
+}

@@ -1,8 +1,4 @@
-* {
-  box-sizing: border-box;
-  border-radius: 5px;
-  scrollbar-gutter: stable both-edges;
-}
+/* Values come from src/styles/tokens.css (var(--nef-*)). */
 
 .App {
   text-align: center;
@@ -10,8 +6,6 @@
 .Home,
 .About,
 .Benefit,
-.Contact,
-.Donate,
 .Golf,
 .Contact,
 .Donate {
@@ -24,7 +18,7 @@ form {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 20px auto;
+  margin: var(--nef-space-5) auto;
   text-align: center;
 }
 
@@ -34,12 +28,13 @@ form table {
 
 form input[type='text'],
 form select {
-  margin: 10px 0;
+  margin: var(--nef-space-2) 0;
   text-align: center;
 }
 
 form input[type='image'] {
-  margin-top: 20px;
+  margin-top: var(--nef-space-5);
+  border-radius: 0;
 }
 
 /* JUMBO */
@@ -50,7 +45,6 @@ form input[type='image'] {
   background-position: center center;
   min-height: 500px;
   background-color: transparent;
-
 }
 
 /* HOMESECTIONS PAGE */
@@ -86,8 +80,7 @@ form input[type='image'] {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: top;
-
+  align-items: flex-start;
   max-width: 100%;
 }
 
@@ -96,13 +89,7 @@ form input[type='image'] {
   flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-
   max-width: 100%;
-}
-
-.tableMargin {
-  border: 2px solid green;
-  margin: 100px;
 }
 
 .Section1-1,
@@ -132,12 +119,12 @@ form input[type='image'] {
 .GolfSection2-4,
 .ContactSection1-2,
 .DonateSection1-2 {
-  margin: 20px;
-  padding: 20px;
+  margin: var(--nef-space-5);
+  padding: var(--nef-space-5);
 }
 
 .BenefitSection1-2 {
-  margin: 20px auto;
+  margin: var(--nef-space-5) auto;
 }
 
 .GolfSection2-1,
@@ -146,6 +133,33 @@ form input[type='image'] {
 .GolfSection2-4 {
   display: flex;
   flex-direction: column;
+}
+
+/* Story columns: long-form text reads left-aligned. */
+.Section1-1,
+.AboutSection1-1,
+.BenefitSection1-1,
+.BenefitSection4-2,
+.GolfSection1-1,
+.ContactSection1-1,
+.DonateSection1-1 {
+  text-align: left;
+}
+.Section1-1 p,
+.AboutSection1-1 p,
+.BenefitSection1-1 p,
+.BenefitSection4-2 p,
+.GolfSection1-1 p,
+.ContactSection1-1 p,
+.DonateSection1-1 p {
+  max-width: var(--nef-measure);
+}
+.DonateSection1-1 form {
+  align-items: flex-start;
+  margin-left: 0;
+}
+.DonateSection1-1 form input[type='image'] {
+  margin-left: 0;
 }
 
 /* ABOUTSECTIONS PAGE */
@@ -157,7 +171,7 @@ form input[type='image'] {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   position: relative; /* Added for pseudo-element positioning */
   min-height: 300px;
 }
@@ -180,12 +194,19 @@ form input[type='image'] {
   z-index: -1; /* Place behind content */
 }
 .lead {
-  font-weight: 400;
-  margin: 10px 0;
+  margin: var(--nef-space-3) 0;
 }
 .AboutCard {
-  margin: 15px;
-  padding: 10px;
+  margin: var(--nef-space-4);
+  padding: var(--nef-space-3);
+}
+.AboutCard img {
+  border-radius: 0;
+}
+.AboutCard .lead {
+  font-size: var(--nef-text-base);
+  font-weight: 600;
+  color: var(--nef-navy);
 }
 
 /* BENEFITSECTION PAGE */
@@ -198,41 +219,43 @@ form input[type='image'] {
 }
 
 input {
-  margin: 20px;
+  margin: var(--nef-space-5);
 }
 
 .BenefitSection3-2 img {
-  margin:50px;
+  margin: var(--nef-space-6);
+  max-width: calc(100% - 2 * var(--nef-space-6));
+  border-radius: 0;
 }
 
 .GolfSection1 {
-  margin-top: 20px;
+  margin-top: var(--nef-space-5);
 }
 
 .GolfSection1-1 {
   width: 50%;
-  margin-top: 40px;
+  margin-top: var(--nef-space-7);
 }
 
-Footer {
-  margin: 20px;
+footer {
+  margin: var(--nef-space-5);
 }
 
 .btn {
-  margin: 10px;
+  margin: var(--nef-space-3);
 }
 .btn a {
   color: white;
   text-decoration: none;
-  padding: 5px;
+  padding: var(--nef-space-1);
 }
 
 .btn i {
-  margin-right: 10px;
+  margin-right: var(--nef-space-3);
 }
 
 .DeerTrackTextDiv2023 {
-  margin: 10px;
+  margin: var(--nef-space-3);
 }
 
 .DeerTrackTextDiv2023 a {
@@ -241,11 +264,6 @@ Footer {
 
 .GoogleFormsDiv a {
   text-decoration: none;
-}
-
-.Covid-Banner {
-  background: goldenrod;
-  padding: 10px 0 10px 0;
 }
 
 .Golf1pic {
@@ -283,6 +301,19 @@ Footer {
   .HomeSection1pic {
     max-width: 100%;
   }
+
+  /* Story columns use the full width on phones, with side padding. */
+  .Section1-1,
+  .AboutSection1-1,
+  .BenefitSection1-1,
+  .BenefitSection4-2,
+  .GolfSection1-1,
+  .ContactSection1-1,
+  .DonateSection1-1 {
+    width: 100%;
+    padding-left: var(--nef-space-5);
+    padding-right: var(--nef-space-5);
+  }
 }
 
 @media screen and (max-width: 700px) {
@@ -300,10 +331,6 @@ Footer {
   .JumboTron {
     min-height: 200px;
   }
-
-  /* .HomeSection1pic {
-    max-width: 100%;
-  } */
 }
 
 @media screen and (max-width: 420px) {
@@ -311,7 +338,7 @@ Footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 20px !important;
+    margin-right: var(--nef-space-5) !important;
   }
 }
 
@@ -327,7 +354,7 @@ Footer {
   align-items: center;
   font-size: 1.5rem;
   font-weight: bold;
-  color: red;
+  color: var(--nef-red);
   z-index: 1;
 }
 

@@ -1,0 +1,61 @@
+/*
+ * Design tokens for the Nick Erdy Foundation site.
+ * Colors are sampled from the 20 Years / Never Forget logo (neflogo20.png).
+ * Use these variables instead of hard-coded values in component styles.
+ */
+:root {
+  /* Brand */
+  --nef-navy: #0b1d4c; /* logo navy */
+  --nef-navy-800: #08153a; /* hover / pressed on navy */
+  --nef-navy-600: #1c3a7a; /* links: navy family, distinct from body text */
+  --nef-navy-100: #e9edf6; /* tinted backgrounds */
+  --nef-red: #c80c32; /* logo red */
+  --nef-red-700: #a00a28; /* hover / pressed on red */
+  --nef-red-100: #fbe9ed; /* tinted backgrounds */
+
+  /* Neutrals (slightly warm) */
+  --nef-ink: #1d2230; /* body text, 15.9:1 on white */
+  --nef-ink-muted: #545b6b; /* secondary text, 6.8:1 on white */
+  --nef-border: #e2dfd8;
+  --nef-surface: #ffffff;
+  --nef-surface-alt: #f7f5f0; /* warm off-white for alternating sections */
+
+  /* Typography */
+  --nef-font-heading: 'Roboto Slab', Georgia, 'Times New Roman', serif;
+  --nef-font-body:
+    'Source Sans 3', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Fluid type scale: min at ~360px viewport, max at ~1280px */
+  --nef-text-sm: 0.9375rem; /* 15px */
+  --nef-text-base: 1.0625rem; /* 17px */
+  --nef-text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17-19px */
+  --nef-text-h4: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --nef-text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --nef-text-h2: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --nef-text-h1: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+
+  --nef-leading-tight: 1.2;
+  --nef-leading-body: 1.65;
+  --nef-measure: 65ch; /* comfortable line length for paragraphs */
+
+  /* Spacing scale (4px base) */
+  --nef-space-1: 0.25rem; /* 4 */
+  --nef-space-2: 0.5rem; /* 8 */
+  --nef-space-3: 0.75rem; /* 12 */
+  --nef-space-4: 1rem; /* 16 */
+  --nef-space-5: 1.5rem; /* 24 */
+  --nef-space-6: 2rem; /* 32 */
+  --nef-space-7: 3rem; /* 48 */
+  --nef-space-8: 4rem; /* 64 */
+  --nef-space-9: 6rem; /* 96 */
+
+  /* Shape and depth */
+  --nef-radius-sm: 4px;
+  --nef-radius-md: 8px;
+  --nef-radius-lg: 16px;
+  --nef-radius-pill: 999px;
+  --nef-shadow-sm: 0 1px 2px rgba(11, 29, 76, 0.08);
+  --nef-shadow-md: 0 4px 16px rgba(11, 29, 76, 0.1);
+
+  --nef-focus-ring: 0 0 0 3px rgba(200, 12, 50, 0.35);
+}
