@@ -114,6 +114,10 @@ select:focus {
 .btn {
   font-family: var(--nef-font-body);
   font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--nef-radius-pill);
   padding: var(--nef-space-2) var(--nef-space-5);
 }
@@ -138,6 +142,18 @@ select:focus {
   border-color: var(--nef-navy-800);
 }
 
+.btn-outline-secondary {
+  color: var(--nef-navy);
+  border-color: var(--nef-navy);
+}
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus,
+.btn-outline-secondary:not(:disabled):not(.disabled):active {
+  color: #ffffff;
+  background-color: var(--nef-navy);
+  border-color: var(--nef-navy);
+}
+
 /* Navbar: brand type and accessible link contrast */
 .navbar {
   background-color: var(--nef-surface) !important;
@@ -158,10 +174,4 @@ select:focus {
 .navbar-light .navbar-nav .nav-link:hover,
 .navbar-light .navbar-nav .nav-link:focus {
   color: var(--nef-navy);
-}
-
-/* Footer */
-footer .FooterP {
-  font-size: var(--nef-text-sm);
-  color: var(--nef-ink-muted);
 }

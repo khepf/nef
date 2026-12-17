@@ -1,15 +1,16 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Nick Erdy Fdn",
+  "name": "The Nick Erdy Foundation",
+  "description": "Honoring Lance Corporal Nicholas Erdy, USMC, through scholarships and support for injured service members and their families.",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "src": "flag.ico",
+      "sizes": "16x16",
       "type": "image/x-icon"
     }
   ],
   "start_url": "./index.html",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#0b1d4c",
   "background_color": "#ffffff"
 }

@@ -1,4 +1,6 @@
-/* Values come from src/styles/tokens.css (var(--nef-*)). */
+/* Page layouts. Values come from src/styles/tokens.css (var(--nef-*)).
+   Shared components (header, footer, cards, grids, carousel) live in
+   src/styles/components.css. */
 
 .App {
   text-align: center;
@@ -13,351 +15,265 @@
   max-width: 1600px;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: var(--nef-space-5) auto;
-  text-align: center;
+/* Anchor targets clear the sticky header */
+[id] {
+  scroll-margin-top: 96px;
 }
 
-form table {
+/* ---------- Shared building blocks ---------- */
+.Eyebrow {
+  margin: 0 0 var(--nef-space-3);
+  font-size: var(--nef-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nef-red);
+}
+
+.PageSection {
+  padding: var(--nef-space-8) var(--nef-space-5);
+}
+.PageSection--alt {
+  background-color: var(--nef-surface-alt);
+}
+.PageSection-inner {
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-form input[type='text'],
-form select {
-  margin: var(--nef-space-2) 0;
+.SectionHeading {
+  font-size: var(--nef-text-h2);
   text-align: center;
+  margin: 0 auto var(--nef-space-6);
+  max-width: 28ch;
+}
+.SectionIntro {
+  max-width: var(--nef-measure);
+  margin: calc(-1 * var(--nef-space-4)) auto var(--nef-space-6);
+  text-align: center;
+  color: var(--nef-ink-muted);
+}
+.SectionMore {
+  margin: var(--nef-space-6) 0 0;
+  text-align: center;
+  font-weight: 600;
 }
 
-form input[type='image'] {
-  margin-top: var(--nef-space-5);
-  border-radius: 0;
-}
-
-/* JUMBO */
-.JumboTron {
-  background-image: url('./img/neflogo20.png');
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center center;
-  min-height: 500px;
-  background-color: transparent;
-}
-
-/* HOMESECTIONS PAGE */
-
-.Section1,
-.Section2,
-.AboutSection1,
-.AboutSection2,
-.AboutCardsSection,
-.AboutCardsDiv,
-.BenefitSection1,
-.BenefitSection3,
-.BenefitSection4,
-.GolfSection3,
-.ContactSection1,
-.DonateSection1 {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+/* Two columns: text beside media, stacking on small screens */
+.Split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--nef-space-7);
   align-items: center;
-  max-width: 100%;
-}
-
-.GolfSection1 {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  max-width: 100%;
-}
-
-.GolfSection2 {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  max-width: 100%;
-}
-
-.BenefitSection2 {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  max-width: 100%;
-}
-
-.Section1-1,
-.Section2-2,
-.AboutSection1-1,
-.AboutSection2-2,
-.BenefitSection1-1,
-.BenefitSection3-1,
-.BenefitSection4-2,
-.ContactSection1-1,
-.DonateSection1-1 {
-  width: 50%;
-}
-
-.Section1-2,
-.Section2-1,
-.AboutSection1-2,
-.AboutSection2-1,
-.BenefitSection2-1,
-.BenefitSection2-2,
-.BenefitSection3-2,
-.BenefitSection4-1,
-.GolfSection1-2,
-.GolfSection2-1,
-.GolfSection2-2,
-.GolfSection2-3,
-.GolfSection2-4,
-.ContactSection1-2,
-.DonateSection1-2 {
-  margin: var(--nef-space-5);
-  padding: var(--nef-space-5);
-}
-
-.BenefitSection1-2 {
-  margin: var(--nef-space-5) auto;
-}
-
-.GolfSection2-1,
-.GolfSection2-2,
-.GolfSection2-3,
-.GolfSection2-4 {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Story columns: long-form text reads left-aligned. */
-.Section1-1,
-.AboutSection1-1,
-.BenefitSection1-1,
-.BenefitSection4-2,
-.GolfSection1-1,
-.ContactSection1-1,
-.DonateSection1-1 {
   text-align: left;
 }
-.Section1-1 p,
-.AboutSection1-1 p,
-.BenefitSection1-1 p,
-.BenefitSection4-2 p,
-.GolfSection1-1 p,
-.ContactSection1-1 p,
-.DonateSection1-1 p {
+.Split--aside {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+}
+.Split-text p {
   max-width: var(--nef-measure);
 }
-.DonateSection1-1 form {
-  align-items: flex-start;
-  margin-left: 0;
+.Split-media {
+  text-align: center;
 }
-.DonateSection1-1 form input[type='image'] {
-  margin-left: 0;
-}
-
-/* ABOUTSECTIONS PAGE */
-
-.AboutSection1-1,
-.BenefitSection1-1,
-.GolfSection1-1,
-.ContactSection1-1 {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  position: relative; /* Added for pseudo-element positioning */
-  min-height: 300px;
-}
-
-.AboutSection1-1::before,
-.BenefitSection1-1::before,
-.GolfSection1-1::before,
-.ContactSection1-1::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
+.Split-media > img {
   width: 100%;
-  height: 100%;
-  background-image: url('./img/neflogo20.png');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center center;
-  opacity: 0.08; /* Adjust opacity (0.0 to 1.0) */
-  z-index: -1; /* Place behind content */
+  max-width: 520px;
+  box-shadow: var(--nef-shadow-md);
 }
-.lead {
-  margin: var(--nef-space-3) 0;
+.Split-media--portrait > img {
+  max-width: 340px;
 }
-.AboutCard {
-  margin: var(--nef-space-4);
-  padding: var(--nef-space-3);
-}
-.AboutCard img {
-  border-radius: 0;
-}
-.AboutCard .lead {
-  font-size: var(--nef-text-base);
-  font-weight: 600;
-  color: var(--nef-navy);
+@media (max-width: 860px) {
+  .Split,
+  .Split--aside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nef-space-6);
+  }
 }
 
-/* BENEFITSECTION PAGE */
-.formIndividual,
-.formGroup {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* ---------- Page hero ---------- */
+.PageHero {
+  padding: var(--nef-space-8) var(--nef-space-5);
+  background: linear-gradient(
+    180deg,
+    var(--nef-surface-alt) 0%,
+    var(--nef-surface) 100%
+  );
+  border-bottom: 1px solid var(--nef-border);
+  text-align: left;
+}
+.PageHero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--nef-space-7);
   align-items: center;
 }
-
-input {
-  margin: var(--nef-space-5);
+.PageHero h1 {
+  margin-bottom: var(--nef-space-4);
 }
-
-.BenefitSection3-2 img {
-  margin: var(--nef-space-6);
-  max-width: calc(100% - 2 * var(--nef-space-6));
-  border-radius: 0;
+.PageHero-lead {
+  max-width: 52ch;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  color: var(--nef-ink);
 }
-
-.GolfSection1 {
+.PageHero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nef-space-3);
   margin-top: var(--nef-space-5);
 }
-
-.GolfSection1-1 {
-  width: 50%;
-  margin-top: var(--nef-space-7);
+.PageHero-media {
+  text-align: center;
+}
+.PageHero-media img {
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--nef-shadow-md);
+}
+.PageHero-media--logo img {
+  box-shadow: none;
+  border-radius: 0;
+}
+.PageHero-media--portrait img {
+  max-width: 320px;
+}
+.PageHero--event h1 {
+  font-size: var(--nef-text-h2);
+}
+@media (max-width: 860px) {
+  .PageHero {
+    padding: var(--nef-space-7) var(--nef-space-5);
+  }
+  .PageHero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nef-space-6);
+  }
+  /* On the home page, lead with the logo */
+  .PageHero--home .PageHero-media {
+    order: -1;
+  }
+  .PageHero--home .PageHero-media img {
+    max-width: 320px;
+  }
+  /* The carousel right below shows the same photo, so skip it here */
+  .PageHero--mediaDesktopOnly .PageHero-media {
+    display: none;
+  }
 }
 
-footer {
-  margin: var(--nef-space-5);
+/* ---------- Home: impact bar ---------- */
+.ImpactBar {
+  background-color: var(--nef-navy);
+  color: #ffffff;
+  padding: var(--nef-space-6) var(--nef-space-5);
+}
+.ImpactBar-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--nef-space-5);
+}
+.ImpactBar-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nef-space-1);
+}
+.ImpactBar-value {
+  font-family: var(--nef-font-heading);
+  font-size: var(--nef-text-h1);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.ImpactBar-label {
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.btn {
-  margin: var(--nef-space-3);
-}
-.btn a {
-  color: white;
-  text-decoration: none;
-  padding: var(--nef-space-1);
+/* ---------- Home: event cards ---------- */
+.EventGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--nef-space-6);
 }
 
-.btn i {
-  margin-right: var(--nef-space-3);
+/* ---------- Golf: additional info card ---------- */
+.InfoCard {
+  text-align: center;
+  background-color: var(--nef-surface-alt);
+  border: 1px solid var(--nef-border);
+  border-radius: var(--nef-radius-lg);
+  padding: var(--nef-space-5);
 }
-
+.InfoCard-title {
+  font-size: var(--nef-text-h3);
+}
+.InfoCard p {
+  margin-bottom: var(--nef-space-1);
+}
 .DeerTrackTextDiv2023 {
   margin: var(--nef-space-3);
+  font-weight: 600;
 }
 
-.DeerTrackTextDiv2023 a {
-  text-decoration: none;
+/* ---------- Donate ---------- */
+.DonateCard {
+  max-width: 360px;
+  margin-top: var(--nef-space-5);
+  padding: var(--nef-space-5);
+  background-color: var(--nef-surface);
+  border: 1px solid var(--nef-border);
+  border-top: 4px solid var(--nef-red);
+  border-radius: var(--nef-radius-lg);
+  box-shadow: var(--nef-shadow-md);
+}
+.DonateCard-ein {
+  margin: var(--nef-space-3) 0 0;
+  text-align: center;
+  font-size: var(--nef-text-sm);
+  color: var(--nef-ink-muted);
 }
 
-.GoogleFormsDiv a {
-  text-decoration: none;
+/* ---------- Contact ---------- */
+.ContactHeading {
+  font-size: var(--nef-text-h3);
+  margin-top: var(--nef-space-6);
 }
-
-.Golf1pic {
-  width: 50%;
+.ContactGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--nef-space-4);
 }
-
-.Benefit1pic {
-  width: 50%;
+.ContactCard {
+  padding: var(--nef-space-4);
+  background-color: var(--nef-surface-alt);
+  border: 1px solid var(--nef-border);
+  border-radius: var(--nef-radius-md);
 }
-
-@media screen and (max-width: 1050px) {
-  .Section1-1,
-  .Section2-2,
-  .AboutSection1-1,
-  .AboutSection2-2,
-  .BenefitSection1-1,
-  .BenefitSection3-1,
-  .BenefitSection4-2,
-  .ContactSection1-1,
-  .DonateSection1-1,
-  .GolfSection1-1 {
-    width: 80%;
-  }
+.ContactCard address {
+  margin: 0;
 }
-
-@media screen and (max-width: 770px) {
-  .JumboTron {
-    max-width: 100%;
-    min-height: 300px;
-  }
-
-  .Benefit1pic,
-  .Benefit6pic,
-  .Golf1pic,
-  .HomeSection1pic {
-    max-width: 100%;
-  }
-
-  /* Story columns use the full width on phones, with side padding. */
-  .Section1-1,
-  .AboutSection1-1,
-  .BenefitSection1-1,
-  .BenefitSection4-2,
-  .GolfSection1-1,
-  .ContactSection1-1,
-  .DonateSection1-1 {
-    width: 100%;
-    padding-left: var(--nef-space-5);
-    padding-right: var(--nef-space-5);
-  }
+.ContactCard-label {
+  margin: 0 0 var(--nef-space-1);
+  font-size: var(--nef-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nef-ink-muted);
 }
-
-@media screen and (max-width: 700px) {
-  .GolfSection2-1,
-  .GolfSection2-2,
-  .GolfSection2-3,
-  .GolfSection2-4 {
-    transform: scale(0.7);
-    margin-top: 0;
-    padding-top: 0;
-  }
+.ContactFacebook {
+  gap: var(--nef-space-2);
+  margin: 0;
 }
-
-@media screen and (max-width: 580px) {
-  .JumboTron {
-    min-height: 200px;
-  }
-}
-
-@media screen and (max-width: 420px) {
-  .tester {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-right: var(--nef-space-5) !important;
-  }
-}
-
-.sold-out-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.8);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--nef-red);
-  z-index: 1;
-}
-
-.tester {
-  position: relative;
+.ContactEin {
+  margin-top: var(--nef-space-5);
+  color: var(--nef-ink-muted);
 }

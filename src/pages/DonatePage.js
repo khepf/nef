@@ -1,70 +1,57 @@
 import React, { Component } from 'react';
+import { Link } from 'react-router-dom';
 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import '../App.css';
 
 import homeSection3pic from '../img/aboutne.png';
-import { FoundationInfoSection } from '../components/FoundationInfoSection';
+import PaypalForm from '../components/PaypalForm';
 
 class Donate extends Component {
   render() {
     return (
       <div className="Donate">
         <Navbar />
-        <section className="DonateSection1">
-          <div className="DonateSection1-1">
-            <h3>Donate</h3>
-            <p className="lead">
-              Feel free to reach out to us via email or phone. We will accept
-              donations to the silent auction year round and your monetary
-              donations via PayPal are always appreciated. For more information
-              about silent auction donations used at our benefit, please go to
-              the Benefit page.
-            </p>
-            <p className="lead">
-              All Donations will receive acknowledgement at our benefit dinner
-              and as always, all donations are tax deductible as stated by IRS
-              code.
-            </p>
-            <p className="lead">
-              The Donate button below will allow monetary donations of any size.
-              Thank you for supporting our foundation!
-            </p>
-            <form
-              align="center"
-              action="https://www.paypal.com/cgi-bin/webscr"
-              method="post"
-              target="_top"
-            >
-              <input name="cmd" type="hidden" value="_s-xclick" />{' '}
-              <input
-                name="hosted_button_id"
-                type="hidden"
-                value="QFYR35PYBUXJJ"
-              />{' '}
-              <input
-                alt="PayPal - The safer, easier way to pay online!"
-                border="0"
-                name="submit"
-                src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif"
-                type="image"
-              />{' '}
+        <section className="PageSection">
+          <div className="PageSection-inner Split">
+            <div className="Split-text">
+              <h1>Donate</h1>
+              <p className="lead">
+                Feel free to reach out to us via email or phone. We will accept
+                donations to the silent auction year round and your monetary
+                donations via PayPal are always appreciated. For more
+                information about silent auction donations used at our benefit,
+                please go to the <Link to="/benefit">Benefit page</Link>.
+              </p>
+              <p className="lead">
+                All Donations will receive acknowledgement at our benefit dinner
+                and as always, all donations are tax deductible as stated by IRS
+                code.
+              </p>
+              <p className="lead">
+                The Donate button below will allow monetary donations of any
+                size. Thank you for supporting our foundation!
+              </p>
+              <div className="DonateCard">
+                <PaypalForm
+                  buttonId="QFYR35PYBUXJJ"
+                  currency={null}
+                  target="_top"
+                  buttonLabel="Donate"
+                />
+                <p className="DonateCard-ein">501(c)(3) #51-0619676</p>
+              </div>
+            </div>
+            <div className="Split-media Split-media--portrait">
               <img
-                alt=""
-                border="0"
-                height="1"
-                src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif"
-                width="1"
+                src={homeSection3pic}
+                alt="Pencil portrait of Lance Corporal Nicholas Erdy in dress blues"
               />
-            </form>
-          </div>
-          <div className="DonateSection1-2">
-            <img src={homeSection3pic} alt="" />
+            </div>
           </div>
         </section>
 
-        <FoundationInfoSection />
         <Footer />
       </div>
     );

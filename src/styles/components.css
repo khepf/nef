@@ -1,0 +1,416 @@
+/*
+ * Shared components: header, footer, ticket cards, PayPal forms,
+ * logo grids and the image carousel. Built on tokens.css.
+ */
+
+/* ---------- Header ---------- */
+.SiteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  text-align: left;
+}
+.SiteHeader .navbar {
+  padding: var(--nef-space-2) var(--nef-space-5);
+}
+.SiteHeader-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--nef-space-3);
+  margin-right: var(--nef-space-4);
+  white-space: normal;
+  line-height: 1.15;
+}
+.SiteHeader-logo {
+  height: 48px;
+  width: auto;
+  border-radius: 0;
+}
+.SiteHeader-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--nef-space-2);
+  margin-left: auto;
+}
+.SiteHeader-donate {
+  padding: var(--nef-space-2) var(--nef-space-5);
+}
+.SiteHeader .navbar-nav .nav-link {
+  padding: var(--nef-space-2) var(--nef-space-3);
+}
+.SiteHeader .navbar-light .navbar-nav .nav-link.active {
+  color: var(--nef-navy);
+  box-shadow: inset 0 -3px 0 var(--nef-red);
+}
+@media (min-width: 768px) {
+  .SiteHeader-actions {
+    margin-left: var(--nef-space-4);
+  }
+}
+/* Too narrow for the name beside the logo: tiny phones, and tablets where
+   the full menu first appears. The logo alone links home. */
+@media (max-width: 359.98px), (min-width: 768px) and (max-width: 1023.98px) {
+  .SiteHeader-brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767.98px) {
+  /* Keep logo, name, Donate and the menu button on one row on phones. */
+  .SiteHeader .navbar {
+    padding: var(--nef-space-2) var(--nef-space-4);
+  }
+  .SiteHeader-brand {
+    gap: var(--nef-space-2);
+    margin-right: var(--nef-space-2);
+  }
+  .SiteHeader-brand span {
+    max-width: 10ch; /* wrap to two lines beside the logo */
+    font-size: 1rem;
+  }
+  .SiteHeader-logo {
+    height: 36px;
+  }
+  .SiteHeader-donate {
+    padding: var(--nef-space-1) var(--nef-space-4);
+  }
+  .SiteHeader .navbar-toggler {
+    padding: var(--nef-space-1) var(--nef-space-2);
+  }
+  .SiteHeader .navbar-nav {
+    padding: var(--nef-space-3) 0;
+  }
+  .SiteHeader .navbar-light .navbar-nav .nav-link.active {
+    box-shadow: inset 3px 0 0 var(--nef-red);
+  }
+}
+
+/* ---------- Footer ---------- */
+.SiteFooter {
+  margin-top: var(--nef-space-8);
+  background-color: var(--nef-navy);
+  color: rgba(255, 255, 255, 0.88);
+  text-align: left;
+}
+.SiteFooter-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--nef-space-7) var(--nef-space-5) var(--nef-space-6);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--nef-space-6);
+}
+.SiteFooter p,
+.SiteFooter address {
+  font-size: var(--nef-text-base);
+  margin: 0 0 var(--nef-space-2);
+  color: inherit;
+}
+.SiteFooter a {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+}
+.SiteFooter a:hover,
+.SiteFooter a:focus {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+.SiteFooter .btn-primary {
+  color: #ffffff;
+  margin-top: var(--nef-space-3);
+}
+.SiteFooter .SiteFooter-name {
+  font-family: var(--nef-font-heading);
+  font-size: var(--nef-text-h4);
+  font-weight: 700;
+  color: #ffffff;
+}
+.SiteFooter-heading {
+  font-family: var(--nef-font-body);
+  font-size: var(--nef-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--nef-space-3);
+}
+.SiteFooter-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.SiteFooter-links li {
+  margin-bottom: var(--nef-space-2);
+}
+.SiteFooter-social {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nef-space-2);
+}
+.SiteFooter .SiteFooter-legal {
+  margin: 0;
+  padding: var(--nef-space-4) var(--nef-space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+  font-size: var(--nef-text-sm);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Ticket cards ---------- */
+.TicketGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+  justify-content: center;
+  gap: var(--nef-space-5);
+  margin: 0 auto;
+}
+.TicketCard {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background-color: var(--nef-surface);
+  border: 1px solid var(--nef-border);
+  border-top: 4px solid var(--nef-navy);
+  border-radius: var(--nef-radius-lg);
+  box-shadow: var(--nef-shadow-md);
+  padding: var(--nef-space-6) var(--nef-space-5);
+}
+.TicketCard-badge {
+  align-self: center;
+  margin: 0 0 var(--nef-space-3);
+  padding: var(--nef-space-1) var(--nef-space-3);
+  border-radius: var(--nef-radius-pill);
+  background-color: var(--nef-red-100);
+  color: var(--nef-red-700);
+  font-size: var(--nef-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.TicketCard-title {
+  font-size: var(--nef-text-h4);
+  margin-bottom: var(--nef-space-2);
+}
+.TicketCard-price {
+  font-family: var(--nef-font-heading);
+  font-size: var(--nef-text-h2);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--nef-navy);
+  margin-bottom: var(--nef-space-4);
+}
+.TicketCard-price-suffix {
+  font-family: var(--nef-font-body);
+  font-size: var(--nef-text-base);
+  font-weight: 600;
+  color: var(--nef-ink-muted);
+  margin-left: 2px;
+}
+.TicketCard-details p {
+  color: var(--nef-ink-muted);
+}
+.TicketCard .PaypalForm {
+  margin-top: auto;
+}
+.TicketCard-soldout {
+  color: var(--nef-red);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.TicketCard.is-sold-out .PaypalForm {
+  opacity: 0.5;
+}
+
+/* ---------- PayPal form ---------- */
+.PaypalForm {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--nef-space-3);
+  margin: 0;
+}
+.PaypalForm-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nef-space-1);
+  text-align: left;
+}
+.PaypalForm-field label {
+  margin: 0;
+  font-size: var(--nef-text-sm);
+  font-weight: 600;
+  color: var(--nef-ink);
+}
+.PaypalForm-field input,
+.PaypalForm-field select {
+  width: 100%;
+}
+.PaypalForm-submit {
+  width: 100%;
+  margin-top: var(--nef-space-2);
+}
+.PaypalForm-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--nef-ink-muted);
+  text-align: center;
+}
+
+/* ---------- Logo grid ---------- */
+.LogoGrid {
+  list-style: none;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--nef-space-5);
+}
+.LogoGrid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nef-space-3);
+}
+.LogoGrid-logo {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.LogoGrid-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+.LogoGrid--captioned .LogoGrid-item {
+  background-color: var(--nef-surface);
+  border: 1px solid var(--nef-border);
+  border-radius: var(--nef-radius-md);
+  padding: var(--nef-space-4);
+}
+.LogoGrid-name {
+  margin: 0;
+  font-size: var(--nef-text-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--nef-navy);
+  text-align: center;
+}
+
+/* ---------- Carousel ---------- */
+.Carousel {
+  position: relative;
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+.Carousel-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--nef-radius-lg);
+}
+.Carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--nef-navy);
+  box-shadow: var(--nef-shadow-md);
+  cursor: pointer;
+}
+.Carousel-button:hover {
+  background-color: #ffffff;
+  color: var(--nef-red);
+}
+.Carousel-button--prev {
+  left: var(--nef-space-3);
+}
+.Carousel-button--next {
+  right: var(--nef-space-3);
+}
+.carousel-indicator {
+  margin-top: var(--nef-space-2);
+  font-size: var(--nef-text-sm);
+  color: var(--nef-ink-muted);
+}
+
+/* ---------- Event card (home) ---------- */
+.EventCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  background-color: var(--nef-surface);
+  border: 1px solid var(--nef-border);
+  border-radius: var(--nef-radius-lg);
+  box-shadow: var(--nef-shadow-md);
+}
+.EventCard-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+}
+.EventCard-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--nef-space-5);
+}
+.EventCard-title {
+  font-size: var(--nef-text-h3);
+  margin-bottom: var(--nef-space-2);
+}
+.EventCard-meta {
+  color: var(--nef-ink);
+}
+.EventCard-meta strong {
+  color: var(--nef-red);
+}
+.EventCard-summary {
+  color: var(--nef-ink-muted);
+}
+.EventCard-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ---------- Event facts ---------- */
+.EventFacts {
+  margin: var(--nef-space-5) 0 0;
+  border-top: 1px solid var(--nef-border);
+}
+.EventFacts-row {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--nef-space-4);
+  padding: var(--nef-space-3) 0;
+  border-bottom: 1px solid var(--nef-border);
+}
+.EventFacts dt {
+  font-size: var(--nef-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nef-ink-muted);
+  padding-top: 2px;
+}
+.EventFacts dd {
+  margin: 0;
+}

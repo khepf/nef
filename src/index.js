@@ -12,6 +12,7 @@ import '@fontsource/roboto-slab/latin-600.css';
 import '@fontsource/roboto-slab/latin-700.css';
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/components.css';
 import App from './App';
 import { unregister as unregisterServiceWorker } from './registerServiceWorker';
 
