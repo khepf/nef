@@ -44,7 +44,7 @@ class GolfSections extends Component {
               <img src={hwlogo} alt="" />
             </div>
             <div className="DeerTrackTextDiv2023">
-              <a href={golf2026} target="_blank">
+              <a href={golf2026} target="_blank" rel="noopener noreferrer">
                 Golf Outing Registration Form
               </a>
             </div>

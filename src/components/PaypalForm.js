@@ -52,3 +52,4 @@ const PaypalForm = () => {
         </form>
     );
 };
+export default PaypalForm;
