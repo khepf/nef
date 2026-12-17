@@ -258,6 +258,10 @@
   border: 1px solid var(--nef-border);
   border-radius: var(--nef-radius-md);
 }
+/* An odd card out at the end spans the full row */
+.ContactCard:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .ContactCard address {
   margin: 0;
 }

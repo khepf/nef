@@ -5,8 +5,6 @@ import '../App.css';
 import FacebookIcon from '../components/FacebookIcon';
 import homeSection1pic from '../img/homeSection1pic.jpg';
 
-const CONTACT_FORM_URL =
-  'https://docs.google.com/forms/d/1SvMZjgUEbKHQXzh2dMh5fm3Df_FhCbMN8jVZ7b1dCTY';
 const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61570809597902';
 
 class Contact extends Component {
@@ -37,16 +35,6 @@ class Contact extends Component {
                     <br />
                     Lynchburg, OH 45142
                   </address>
-                </li>
-                <li className="ContactCard">
-                  <p className="ContactCard-label">Online</p>
-                  <a
-                    href={CONTACT_FORM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Contact Form
-                  </a>
                 </li>
                 <li className="ContactCard">
                   <p className="ContactCard-label">Social</p>

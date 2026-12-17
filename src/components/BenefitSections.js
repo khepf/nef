@@ -2,7 +2,6 @@ import React, { Component, Fragment } from 'react';
 
 import benefit3 from '../img/spinning.png';
 import benefit5 from '../img/steiner.png';
-import benefit6 from '../img/lima2.jpg';
 import benefit7 from '../img/meijer.jpg';
 import benefit8 from '../img/LMBCLogo.webp';
 import benefit9 from '../img/ATIlogo.png';
@@ -202,52 +201,6 @@ class BenefitSections extends Component {
                 { src: benefit9, name: 'All the Ingredients' },
               ]}
             />
-          </div>
-        </section>
-
-        <section className="PageSection PageSection--alt">
-          <div className="PageSection-inner Split">
-            <div className="Split-media">
-              <img
-                src={benefit6}
-                alt="Eyes of Freedom memorial painting of three Marines from Lima Company 3/25"
-                className="Benefit6pic"
-              />
-            </div>
-            <div className="Split-text">
-              <h2>
-                Attention: The memorial will again be on display this year !!
-              </h2>
-              <p className="lead">
-                The Eyes of Freedom was created as a result of a vision of an
-                Ohio artist, in which she saw the finished memorial and felt she
-                was being asked to create it.
-              </p>
-              <p className="lead">
-                With the help of the families of the fallen and the returned
-                Marines of L3/25, the work was created and unveiled in the Ohio
-                State House Rotunda in 2008, as the vision foretold.
-              </p>
-              <p className="lead">
-                Although the paintings in this Memorial specifically depict the
-                23 fallen Marines from Lima 3/25, it has become much more: a
-                Remembrance of Spirit and Choice for all who have answered the
-                call of service.
-              </p>
-              <p className="lead">
-                Behind each portrait we feel the hearts and spirits of the
-                thousands of men and women who have served, fought and died for
-                their country, in every branch of the armed forces. Visit{' '}
-                <a
-                  href="https://www.limacompanymemorial.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Lima Company Memorial
-                </a>{' '}
-                for more info.
-              </p>
-            </div>
           </div>
         </section>
       </Fragment>

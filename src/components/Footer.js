@@ -2,8 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import FacebookIcon from './FacebookIcon';
 
-const CONTACT_FORM_URL =
-  'https://docs.google.com/forms/d/1SvMZjgUEbKHQXzh2dMh5fm3Df_FhCbMN8jVZ7b1dCTY';
 const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61570809597902';
 
 const Footer = () => (
@@ -26,11 +24,6 @@ const Footer = () => (
         </address>
         <p>
           <a href="tel:+15132005797">(513) 200-5797</a>
-        </p>
-        <p>
-          <a href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">
-            Contact Form
-          </a>
         </p>
       </div>
 
