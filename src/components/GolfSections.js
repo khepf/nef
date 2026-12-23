@@ -30,8 +30,8 @@ class GolfSections extends Component {
           <div className="PageSection-inner Split Split--aside">
             <div className="Split-text">
               <p className="lead">
-                The 20th Annual 2026 Nick Erdy Foundation Golf Outing will be
-                held on May 30th, 2026 at the Hickory Woods Golf Course in
+                The 21st Annual 2027 Nick Erdy Foundation Golf Outing will be
+                held on May 29th, 2027 at the Hickory Woods Golf Course in
                 Loveland. Registration is from 12 to 1pm with a shotgun start at
                 1:30 pm. Cost of ticket also includes dinner and Two (2) drink
                 tickets.
