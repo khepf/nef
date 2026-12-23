@@ -2,6 +2,7 @@ import React, { Component, Fragment } from 'react';
 
 import '../App.css';
 import AboutCards from './AboutCards';
+import VideoEmbed from './VideoEmbed';
 
 import aboutSection1pic from '../img/aboutSection1pic.jpg';
 
@@ -28,6 +29,13 @@ class AboutSections extends Component {
                 alt="Lance Corporal Nick Erdy in combat gear"
               />
             </div>
+          </div>
+        </section>
+
+        <section className="PageSection PageSection--alt">
+          <div className="PageSection-inner">
+            <h2 className="SectionHeading">About the Nick Erdy Foundation</h2>
+            <VideoEmbed id="1U7c1k-ZOBQ" title="Nick Erdy Foundation" />
           </div>
         </section>
 
